@@ -21,9 +21,13 @@
 ## 2. Temas Identificados para la Próxima Sesión
 
 ### A. Rebalanceo Económico
-1. **Mantenimiento y Salarios de Tropas (`game_get_troop_wage` en `module_scripts.py`):**
-   - Escalar de forma exponencial el salario de tropas Tier 4, Tier 5 y unidades de caballería/élite.
-   - Forzar que un ejército de 150 veteranos de élite requiera un gasto financiero masivo para incentivar el uso de tropas de levas y milicias.
+1. **[HECHO] Mantenimiento y Salarios de Tropas (`game_get_troop_wage` en `module_scripts.py`):**
+   - Recargo por tier según nivel (solo tropas regulares, no héroes), aplicado antes del descuento por liderazgo:
+     - Nivel < 18: sin cambio (levas y milicias).
+     - Nivel 18–24: ×1.25.
+     - Nivel ≥ 25: ×1.9.
+   - Calibración: 150 tropas montadas de nivel 30 ≈ 20.250/semana (antes ≈ 10.650), contra ~20.000/semana de ingreso medio a las 8 h de juego.
+   - Compila sin errores nuevos. Pendiente: prueba en partida.
 2. **Empresas y Talleres Urbanos (`script_process_weekly_enterprise_investments` y `simple_triggers.py`):**
    - Introducir costos operativos fijos o penalizaciones si la ciudad está bajo asedio o con baja prosperidad.
    - Evitar ingresos pasivos infinitos que rompan la economía en el mediano plazo.
