@@ -1,0 +1,18 @@
+# Original mod backup and third-party references (large binaries, re-downloadable)
+backup/
+Europe 1200 0.22 - Beta 9/
+Scrubbed Module System*/
+
+# Third-party tools
+decomp-master/
+tools/
+
+# Generated build output
+test_build/
+
+# Local environment and installers
+.venv/
+*.msi
+*.exe
+*.pyc
+__pycache__/
