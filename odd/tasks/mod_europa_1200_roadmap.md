@@ -15,6 +15,16 @@
   - `source\module_presentations.py` y `source\module_dialogs.py`: Importaciones de headers faltantes agregadas.
   - `source\module_postfx.py`: Añadido módulo base.
 - **Salida de prueba:** Verificada en `test_build\` con todos los `.txt` compilando correctamente.
+- **Control de versiones:** Repo git con remoto `origin` = `https://github.com/wilosorio20/Mod_personal_europa1200.git` (rama `main`). El `.gitignore` excluye `backup/`, el mod original, Scrubbed Module System, `decomp-master/`, `tools/`, `test_build/`, `.venv/`, `*.msi`, `*.exe`. Solo se versionan `source/` y `odd/`.
+- **Notas de compilación:**
+  - Python 2.7 (`C:\Python27`) no arranca dentro del sandbox del agente (error de reubicación de DLL); compilar fuera del sandbox.
+  - Ejecutar desde `source\`: `echo x | cmd /c build_module.bat` (el `.bat` termina con `pause`).
+  - La salida muestra avisos heredados del código descompilado (`ERROR: Usage of unassigned local variable`, `ImportError: module_variables` / `module_info_pages`); no bloquean la generación de los `.txt`.
+
+## Estado de la Sesión (2026-10-13)
+- Último commit: `f4b4f23 feat(economy): add tier surcharge to regular troop wages` (sin push; el push lo hace el usuario).
+- **Pendiente:** probar A.1 en partida: copiar los `.txt` de `test_build\` a la carpeta del mod en `Modules\` (con backup previo) y revisar el salario semanal con un ejército veterano.
+- **Siguiente tarea propuesta:** A.2 Empresas y Talleres Urbanos.
 
 ---
 
