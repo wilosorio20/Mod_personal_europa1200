@@ -14,7 +14,7 @@
   - `source\module_mission_templates.py`: Corregida referencia de `itm_throwing_daggers` a `itm_practice_throwing_daggers`.
   - `source\module_presentations.py` y `source\module_dialogs.py`: Importaciones de headers faltantes agregadas.
   - `source\module_postfx.py`: Añadido módulo base.
-- **Salida de prueba:** Verificada en `test_build\` con todos los `.txt` compilando correctamente.
+- **Salida de prueba:** la compilación completa (`build_module.bat`) termina sin frenar, pero altera registros que nadie editó; NO instalar `test_build\`. Usar `py -3 source/build_dev_module.py --install <carpeta del módulo>`, que solo lleva al mod los registros modificados.
 - **Control de versiones:** Repo git con remoto `origin` = `https://github.com/wilosorio20/Mod_personal_europa1200.git` (rama `main`). El `.gitignore` excluye `backup/`, el mod original, Scrubbed Module System, `decomp-master/`, `tools/`, `test_build/`, `.venv/`, `*.msi`, `*.exe`. Solo se versionan `source/` y `odd/`.
 - **Notas de compilación:**
   - Python 2.7 (`C:\Python27`) no arranca dentro del sandbox del agente (error de reubicación de DLL); compilar fuera del sandbox.
@@ -31,13 +31,14 @@
 ## 2. Temas Identificados para la Próxima Sesión
 
 ### A. Rebalanceo Económico
+> Implementado en `feat/economy-and-living-world`; ver `economy_and_living_world.md`. Pendiente: prueba en partida.
 1. **[HECHO] Mantenimiento y Salarios de Tropas (`game_get_troop_wage` en `module_scripts.py`):**
    - Recargo por tier según nivel (solo tropas regulares, no héroes), aplicado antes del descuento por liderazgo:
      - Nivel < 18: sin cambio (levas y milicias).
      - Nivel 18–24: ×1.25.
-     - Nivel ≥ 25: ×1.9.
+     - Nivel ≥ 25: ×1.9 (nobles: ×1.25, porque el mod ya les cobra ×3.5).
    - Calibración: 150 tropas montadas de nivel 30 ≈ 20.250/semana (antes ≈ 10.650), contra ~20.000/semana de ingreso medio a las 8 h de juego.
-   - Compila sin errores nuevos. Pendiente: prueba en partida.
+   - Probado en partida. La calibración anterior no contaba el ×3.5 de los nobles.
 2. **Empresas y Talleres Urbanos (`script_process_weekly_enterprise_investments` y `simple_triggers.py`):**
    - Introducir costos operativos fijos o penalizaciones si la ciudad está bajo asedio o con baja prosperidad.
    - Evitar ingresos pasivos infinitos que rompan la economía en el mediano plazo.
@@ -47,6 +48,7 @@
    - Balancear el pago por captura de nobles y tropas de alto nivel con intermediarios de rescate.
 
 ### B. IA y Combate / Autocalculado
+> Implementado en `feat/economy-and-living-world`; ver `economy_and_living_world.md`. Pendiente: prueba en partida.
 1. **Tamaño de Grupos y Autocalculado (`game_event_simulate_battle`):**
    - Ajustar el cálculo de bajas automáticas y ponderación de ventaja numérica vs calidad de tropa.
 2. **Refuerzos y Oleadas en Batalla (`module_mission_templates.py`):**
