@@ -1,0 +1,9 @@
+menu_estate_administration|Cada aldea y castillo que poseéis cuenta como una propiedad, y cada ciudad como dos. Tenéis {reg2} y podéis administrar {reg0}.^^Rentas perdidas por mala administración: {reg3}%.^Paga de vuestros administradores: {reg1} denares por semana.^^Los administradores y la habilidad de liderazgo os permiten manejar más propiedades. Ceder feudos a vuestros vasallos también alivia la carga.
+mno_camp_estates|Administrar vuestras propiedades.
+mno_estate_hire_1|Contratar un mayordomo (500 denares, luego 100 por semana).
+mno_estate_hire_2|Contratar alguaciles para vuestro mayordomo (1500 denares, luego 250 por semana).
+mno_estate_hire_3|Abrir una cancillería (4000 denares, luego 500 por semana).
+mno_estate_dismiss|Despedir a vuestros administradores.
+mno_estate_back|Volver al campamento.
+mno_village_day_labor|Trabajar un día en el campo ({reg8} denares).
+mno_town_day_labor|Cargar mercancías en el mercado durante un día ({reg8} denares).

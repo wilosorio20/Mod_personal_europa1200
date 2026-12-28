@@ -2254,6 +2254,28 @@ game_menus = [
       ]
       ),
 
+      ("camp_estates",
+      [],
+      "Manage_your_estates.",
+      [
+        (jump_to_menu, "mnu_estate_administration"),
+      ]
+      ),
+
+      # Test helper for wage balancing: remove before releasing the mod.
+      ("camp_test_army",
+      [],
+      "{!}TEST:_Add_gold_and_veteran_army.",
+      [
+        (troop_add_gold, "trp_player", 100000),
+        (party_add_members, "p_main_party", "trp_france_footman4", 10),
+        (party_add_members, "p_main_party", "trp_france_tennant", 10),
+        (party_add_members, "p_main_party", "trp_sea_raider3", 10),
+        (party_add_members, "p_main_party", "trp_france_knight", 10),
+        (jump_to_menu, "mnu_camp"),
+      ]
+      ),
+
       ("camp_cheat",
       [
         (ge, "$cheat_mode", 1),
@@ -7733,6 +7755,32 @@ game_menus = [
       ]
       ),
 
+      ("village_day_labor",
+      [
+        (party_slot_eq, "$current_town", 35, 0),
+        (neg|party_slot_ge, "$current_town", 39, 1),
+        (ge, "$g_encountered_party_relation", 0),
+        (neg|is_currently_night),
+        (party_get_num_companions, ":party_size", "p_main_party"),
+        (le, ":party_size", 20),
+        (assign, reg8, 25),
+      ],
+      "Work_in_the_fields_for_a_day_({reg8}_denars).",
+      [
+        (troop_add_gold, "trp_player", 25),
+        (add_xp_as_reward, 20),
+        (store_random_in_range, ":goodwill", 0, 4),
+        (try_begin),
+          (eq, ":goodwill", 0),
+          (call_script, "script_change_player_relation_with_center", "$current_town", 1),
+        (try_end),
+        (assign, "$auto_enter_town", "$current_town"),
+        (assign, "$g_last_rest_center", "$current_town"),
+        (rest_for_hours, 10, 5, 0),
+        (change_screen_return),
+      ]
+      ),
+
       ("village_wait",
       [
         (party_slot_eq, "$current_town", 130, 1),
@@ -10263,6 +10311,31 @@ game_menus = [
         (else_try),
           (jump_to_menu, "mnu_recruit_volunteers4"),
         (try_end),
+      ]
+      ),
+
+      ("town_day_labor",
+      [
+        (party_slot_eq, "$current_town", 0, 3),
+        (ge, "$g_encountered_party_relation", 0),
+        (neg|is_currently_night),
+        (party_get_num_companions, ":party_size", "p_main_party"),
+        (le, ":party_size", 20),
+        (assign, reg8, 35),
+      ],
+      "Carry_goods_at_the_market_for_a_day_({reg8}_denars).",
+      [
+        (troop_add_gold, "trp_player", 35),
+        (add_xp_as_reward, 20),
+        (store_random_in_range, ":goodwill", 0, 4),
+        (try_begin),
+          (eq, ":goodwill", 0),
+          (call_script, "script_change_player_relation_with_center", "$current_town", 1),
+        (try_end),
+        (assign, "$auto_enter_town", "$current_town"),
+        (assign, "$g_last_rest_center", "$current_town"),
+        (rest_for_hours, 10, 5, 0),
+        (change_screen_return),
       ]
       ),
 
@@ -17537,6 +17610,88 @@ game_menus = [
       "Continue...",
       [
         (change_screen_return),
+      ]
+      ),
+    ],
+  ),
+
+  ("estate_administration", 0,
+    "Every village and castle you hold counts as one estate, and every town as two. You hold {reg2} and can manage {reg0}.^^Rents lost to bad administration: {reg3}%.^Pay of your administrators: {reg1} denars per week.^^Administrators and the leadership skill let you manage more estates. Granting fiefs to vassals also reduces the burden.",
+    "none",
+    [
+      (call_script, "script_get_player_administration_report"),
+    ],
+    [
+      ("estate_hire_1",
+      [
+        (eq, "$g_player_steward_rank", 0),
+      ],
+      "Hire_a_steward_(500_denars,_then_100_per_week).",
+      [
+        (store_troop_gold, ":gold", "trp_player"),
+        (try_begin),
+          (ge, ":gold", 500),
+          (troop_remove_gold, "trp_player", 500),
+          (assign, "$g_player_steward_rank", 1),
+        (else_try),
+          (display_message, "@You do not have enough money."),
+        (try_end),
+        (jump_to_menu, "mnu_estate_administration"),
+      ]
+      ),
+
+      ("estate_hire_2",
+      [
+        (eq, "$g_player_steward_rank", 1),
+      ],
+      "Hire_bailiffs_for_your_steward_(1500_denars,_then_250_per_week).",
+      [
+        (store_troop_gold, ":gold", "trp_player"),
+        (try_begin),
+          (ge, ":gold", 1500),
+          (troop_remove_gold, "trp_player", 1500),
+          (assign, "$g_player_steward_rank", 2),
+        (else_try),
+          (display_message, "@You do not have enough money."),
+        (try_end),
+        (jump_to_menu, "mnu_estate_administration"),
+      ]
+      ),
+
+      ("estate_hire_3",
+      [
+        (eq, "$g_player_steward_rank", 2),
+      ],
+      "Open_a_chancery_(4000_denars,_then_500_per_week).",
+      [
+        (store_troop_gold, ":gold", "trp_player"),
+        (try_begin),
+          (ge, ":gold", 4000),
+          (troop_remove_gold, "trp_player", 4000),
+          (assign, "$g_player_steward_rank", 3),
+        (else_try),
+          (display_message, "@You do not have enough money."),
+        (try_end),
+        (jump_to_menu, "mnu_estate_administration"),
+      ]
+      ),
+
+      ("estate_dismiss",
+      [
+        (ge, "$g_player_steward_rank", 1),
+      ],
+      "Dismiss_your_administrators.",
+      [
+        (assign, "$g_player_steward_rank", 0),
+        (jump_to_menu, "mnu_estate_administration"),
+      ]
+      ),
+
+      ("estate_back",
+      [],
+      "Back_to_the_camp.",
+      [
+        (jump_to_menu, "mnu_camp"),
       ]
       ),
     ],

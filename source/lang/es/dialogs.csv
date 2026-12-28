@@ -1,0 +1,19 @@
+dlga_village_elder_tell_mission:starter_elder_choice|Ninguno de nosotros puede dejar el campo ahora, y tengo una carta que debe llegar al jefe de gremio de {s13}. El camino es largo, pero no necesitáis dinero para hacerlo. Él os pagará {reg8} denares cuando la tenga en sus manos.
+dlga_village_elder_tell_mission:starter_elder_choice.1|Unos ladrones duermen en el bosque y nos roban gallinas y herramientas. Son hombres hambrientos con garrotes, no soldados. Derrotad a {reg5} de sus bandas y os daremos los {reg8} denares que hemos reunido.
+dlga_starter_elder_choice:starter_elder_accept|Podéis contar conmigo.
+dlga_starter_elder_choice:starter_elder_reject|Ahora no puedo.
+dlga_starter_elder_accept:close_window|Gracias, {señor/señora}. Id con Dios, y tened cuidado en el camino.
+dlga_starter_elder_reject:village_elder_pretalk|Lo entiendo, {señor/señora}. Ya nos las arreglaremos.
+dlga_village_elder_active_mission_2:starter_elder_thieves_done|Los ladrones no os molestarán más.
+dlga_starter_elder_thieves_done:village_elder_pretalk|¡Los vimos huir! Tomad estas monedas, {señor/señora}. Os las habéis ganado, y aquí siempre tendréis amigos.
+dlga_village_elder_talk:starter_elder_accounts|El jefe de gremio me envía por las cuentas de la aldea.
+dlga_starter_elder_accounts:village_elder_pretalk|¡Por fin! Aquí están, atadas y selladas. Entregádselas en persona, por favor.
+dlga_merchant_quest_requested:merchant_quest_brief.8|Sí, tengo algo. Es un trabajo sencillo, pero necesito a alguien honrado, y no tenéis que poner dinero.
+dlga_merchant_quest_brief:starter_mayor_choice|Debo enviar una carta sobre los precios al jefe de gremio de {s13}. Llevádsela antes de 30 días y os pagará {reg8} denares. ¿Qué decís?
+dlga_merchant_quest_brief:starter_mayor_choice.1|La aldea de {s13} vende su cosecha en nuestro mercado, y necesito sus cuentas. Pedídselas al anciano y traédmelas. Os pagaré {reg8} denares. ¿Qué decís?
+dlga_starter_mayor_choice:merchant_quest_taken|Lo haré.
+dlga_starter_mayor_choice:merchant_quest_stall|Ahora no.
+dlga_mayor_talk:starter_mayor_paid|Os traigo una carta del anciano de una aldea.
+dlga_mayor_talk:starter_mayor_paid.1|Os traigo una carta de otro jefe de gremio.
+dlga_mayor_talk:starter_mayor_paid.2|Aquí tenéis las cuentas de la aldea que pedisteis.
+dlga_starter_mayor_paid:mayor_pretalk|Sellada y seca, como debe ser. Aquí tenéis vuestro dinero. Cuesta encontrar gente de fiar, así que volved cuando queráis.
