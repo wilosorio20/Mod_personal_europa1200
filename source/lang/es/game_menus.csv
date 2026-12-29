@@ -86,3 +86,56 @@ mno_test_family_birth|{!}Nace un hijo ahora.
 mno_test_family_grow|{!}Los hijos crecen 6 años.
 mno_test_family_house|{!}Ver vuestra casa y linaje.
 mno_test_family_back|{!}Volver.
+mno_community_trade|Asuntos de mercader: caravanas, préstamos y gremio.
+mno_community_land|Decidir qué produce vuestra tierra aquí.
+mno_house_business|Libro de negocios: caravanas, almacenes y gremio.
+mno_test_family_trade|{!}Ganar 7000 puntos de reputación de mercader.
+mno_test_family_week|{!}Pasa una semana para vuestras tierras y gremio.
+menu_trade_town|Mercado de {s40}. Vuestro rango es {s41}, con una reputación de {reg40}{s39}.^^Caravanas en camino: {reg43} de {reg44}.^{s44}^{s45}^^Cada rango os permite una caravana más, una parte mayor de cada venta, mejores precios en el mercado y 25 puntos de posición social.
+mno_trade_go_caravan|Preparar una caravana.
+mno_trade_found|Fundar aquí un gremio de mercaderes (5000 denares, maestro mercader, un taller en la ciudad, relación 15).
+mno_trade_branch|Abrir una sede de vuestro gremio (2500 denares, relación 10).
+mno_trade_manager|Poner a {s47} al frente de la sede.
+mno_trade_monopoly|Comprar un monopolio para vuestro gremio (4000 denares, cónsul, relación 25, dos como máximo).
+mno_trade_lend_1500|Prestar 1500 denares a {s48}, con un quinto de interés (mercader).
+mno_trade_lend_5000|Prestar 5000 denares a {s48}, con un quinto de interés (maestro mercader).
+mno_trade_town_back|Volver.
+menu_trade_route|{s49}
+mno_trade_route_go|Enviar la caravana.
+mno_trade_route_town|Otro destino.
+mno_trade_route_item|Otra carga.
+mno_trade_route_best|Buscar la mejor ruta.
+mno_trade_route_size|Cambiar el tamaño de la carga (1500 para mercaderes, 3000 para maestros).
+mno_trade_route_escort|Cambiar la escolta.
+mno_trade_route_orders|Cambiar las órdenes: un viaje o repetir.
+mno_trade_route_back|Volver.
+menu_trade_land|Vuestra propiedad en {s52} ({reg55?señorío:granja}).^^{s53}^^Lo que produce vuestra tierra espera en los almacenes hasta que una caravana vuestra salga de {s54} con esa carga, o hasta que la vendan vuestros agentes (libro de negocios). Si tenéis un taller que la usa, su materia prima también se abarata. Un saqueo vacía los almacenes.
+mno_trade_land_grain|Trigo (300 denares).
+mno_trade_land_wool|Lana (300 denares).
+mno_trade_land_raw_leather|Ganado y cueros (300 denares).
+mno_trade_land_raw_grapes|Viñedos (solo donde crece la uva, 300 denares).
+mno_trade_land_iron|Hierro (solo donde hay mineral, 300 denares).
+mno_trade_improve_1|Construir un almacén (800 denares, más producción).
+mno_trade_improve_2|Construir un molino y talleres (1600 denares, más producción).
+mno_trade_improve_3|Desecar y roturar nuevos campos (3000 denares, más producción).
+mno_trade_land_back|Volver.
+menu_trade_ledger|Vuestro rango es {s41}, con una reputación de {reg40}.^^Caravanas:{s56}^^Mercancía en vuestros almacenes: vuestros agentes pagarían {reg59} denares.^^{s44}
+mno_trade_sell_all|Vender lo almacenado por medio de vuestros agentes.
+mno_trade_stop_orders|Que las caravanas no repitan el viaje.
+mno_trade_banquet|Dar un banquete para ganar socios (500 denares, una vez por semana).
+mno_trade_truce|Comprar una tregua con el gremio rival (1500 denares).
+mno_trade_alliance|Casar a {s47} con el gremio rival y sellar una alianza (1500 denares).
+mno_trade_ledger_back|Volver.
+menu_trade_caravan|{s60}
+mno_trade_caravan_follow|Seguidme: yo os llevaré.
+mno_trade_caravan_release|Seguid por vuestra cuenta.
+mno_trade_caravan_guards|Contratar diez guardias más para ella (100 denares).
+mno_trade_caravan_leave|Adiós.
+menu_trade_event|{s61}
+mno_trade_event_1|{s62}
+mno_trade_event_2|{s63}
+mno_trade_event_3|{s60}
+menu_trade_loan_due|{s42} ya debería haberos pagado {reg40} denares. Un mensajero trae excusas en vez de dinero.
+mno_trade_loan_extend|Dar 30 días más, por un décimo más.
+mno_trade_loan_forgive|Perdonar la deuda y ganar un amigo.
+mno_trade_loan_court|Reclamarla ante el tribunal del rey.

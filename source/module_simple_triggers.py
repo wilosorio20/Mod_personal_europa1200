@@ -175,6 +175,7 @@ simple_triggers = [
     (try_end),
     (call_script, "script_house_daily_events"),
     (call_script, "script_service_daily_events"),
+    (call_script, "script_trade_daily_events"),
   ]),
 
   (51,
@@ -2512,6 +2513,7 @@ simple_triggers = [
   (1,
   [
     (call_script, "script_check_released_prisoners"),
+    (call_script, "script_trade_hourly_events"),
     (try_for_parties, ":var0"),
       (party_slot_eq, ":var0", 0, 12),
       (party_get_slot, ":var1", ":var0", 233),

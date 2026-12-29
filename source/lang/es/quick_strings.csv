@@ -108,3 +108,62 @@ qstr_{!}TEST:_character_r|{!}PRUEBA: personaje al máximo, amistad con {reg8} lu
 qstr_You_are_married.|Estáis casado.
 qstr_{!}You_are_not_marri|{!}No estáis casado: los hijos solo nacen después de la boda.
 qstr_{!}{s6}^{s10}_{reg5}|{!}{s6}^{s10}, {reg5} años
+qstr_peddler|buhonero
+qstr_merchant|mercader
+qstr_master_merchant|maestro mercader
+qstr_consul_of_the_mercha|cónsul de los mercaderes
+qstr_Your_name_in_the_mar|Vuestro nombre crece en los mercados: rango de {s41}.
+qstr_Your_caravan|Vuestra caravana
+qstr_Your_caravan_leaves_|Vuestra caravana sale hacia {s43}.
+qstr_Your_caravan_between|Vuestra caravana entre {s42} y {s43} ha sido destruida. Habíais invertido en ella {reg40} denares.
+qstr_Your_caravan_is_back|Vuestra caravana ha vuelto a {s42}: trae {reg40} denares, con un resultado de {reg41}.
+qstr_Raiders_have_emptied|Los saqueadores han vaciado vuestros almacenes en {s42}.
+qstr_Your_guild_has_broug|Vuestro gremio os ha dado {reg40} denares esta semana.
+qstr_{s42}_has_withdrawn_|{s42} ha retirado el monopolio a vuestro gremio.
+qstr_The_war_has_closed_t|La guerra ha cerrado la sede de vuestro gremio en {s42}.
+qstr_{s42}_has_paid_you_b|{s42} os ha devuelto {reg40} denares.
+qstr_The_warehouse_stands|El almacén vuelve a estar en pie y la ciudad ve que vuestro gremio no se doblega.
+qstr_A_clerk_of_theirs_se|Un escribano suyo os vende la prueba. Los rivales pagan 600 denares por vuestro silencio.
+qstr_The_clerk_betrays_yo|El escribano os traiciona y todo el mercado habla de vuestros sobornos.
+qstr_Two_members_leave:_a|Dos socios se marchan: un gremio que no reconstruye no protege.
+qstr_The_members_stay_wit|Los socios se quedan con vos.
+qstr_The_council_of_the_t|El concejo de la ciudad prohíbe tales ofertas y multa a vuestros rivales.
+qstr_The_council_shrugs_a|El concejo se encoge de hombros y tres socios se marchan.
+qstr_Four_members_leave_y|Cuatro socios abandonan vuestro gremio.
+qstr_Twelve_more_guards_j|Doce guardias más se unen a cada una de vuestras caravanas.
+qstr_Your_men_have_found_|Vuestros hombres han encontrado a la banda. Está muy cerca.
+qstr_You_trust_in_luck._T|Confiáis en la suerte. Los ladrones ya están en el camino.
+qstr_Guild_of_{s42}:_{reg|Gremio de {s42}: {reg37} socios de {reg35}, sedes: {reg34}, monopolios: {reg36}, {reg33} denares por semana.
+qstr_{!}{s44}^{s43}|{!}{s44}^{s43}
+qstr_{s44}:_allied_guild.|{s44}: gremio aliado.
+qstr_{s44}^Hostility_of_t|{s44}^Hostilidad del gremio de {s43}: {reg38} de 100.
+qstr_You_have_no_guild_ye|Aún no tenéis gremio. Un maestro mercader con un taller puede fundar uno en esa ciudad.
+qstr___you_rise_in_rank_w| (subís de rango con {reg42})
+qstr_Nobody_owes_you_mone|Nadie os debe dinero.
+qstr_{s46}_owes_you_{reg5|{s46} os debe {reg51} denares, que vencen en {reg52} días.
+qstr_Destination:_{s50}_{|Destino: {s50}, a {reg48} leguas.^Carga: {s51}, por {reg45} denares.^Mercancía sacada de vuestros almacenes: {reg50} denares.^Escolta: {reg46} guardias, {reg47} denares.^^A pagar ahora: {reg53} denares.^Ganancia esperada en el destino: {reg49} por ciento.^Órdenes: {reg54?repetir el viaje mientras rinda:un solo viaje}.^^La caravana vende allí, busca una buena carga para la vuelta y os trae el dinero. Si los ladrones la destruyen, se pierde todo. Podéis cabalgar con ella.
+qstr_No_town_within_reach|Ninguna ciudad cercana está en paz con vos.
+qstr_It_produces_{s55}:_g|Produce {s55}: mercancía por valor de {reg56} denares cada semana. Mejoras: {reg57} de 3. En los almacenes: mercancía por valor de {reg58} denares.
+qstr_It_has_no_product_ye|Aún no se dedica a nada. Podría dar mercancía por valor de {reg56} denares cada semana.
+qstr__none.| ninguna.
+qstr_on_the_way_out|en camino de ida
+qstr_selling_at_the_desti|vendiendo en el destino
+qstr_on_the_way_back|en camino de vuelta
+qstr_selling_at_home|vendiendo en casa
+qstr_{!}{s56}^{s57}___{s5|{!}{s56}^{s57} - {s58}: {reg60}, {s59}
+qstr_The_caravan_has_noth|La caravana no tiene nada que contaros.
+qstr_The_master_of_your_c|El maestro de vuestra caravana os saluda. Va hacia {s61} con {reg62} hombres y lleva {reg61} denares.{reg63? Os está siguiendo:}
+qstr_The_warehouse_of_you|El almacén de vuestro gremio en {s42} ha ardido durante la noche. Todos susurran el mismo nombre: el gremio de {s43}.
+qstr_Rebuild_it_at_once__|Reconstruirlo enseguida (400 denares).
+qstr_Buy_a_clerk_of_their|Comprar a un escribano suyo para demostrarlo.
+qstr_Accept_the_loss.|Aceptar la pérdida.
+qstr_The_guild_of_{s43}_o|El gremio de {s43} ofrece dinero a vuestros socios de {s42} si cambian de bando.
+qstr_Pay_them_to_stay__30|Pagarles para que se queden (300 denares).
+qstr_Complain_to_the_coun|Quejaros ante el concejo de la ciudad.
+qstr_Let_the_greedy_go.|Dejar que se vayan los codiciosos.
+qstr_A_friend_warns_you:_|Un amigo os avisa: el gremio de {s43} ha pagado a una banda de ladrones para que os espere en los caminos.
+qstr_Reinforce_every_cara|Reforzar todas las caravanas (500 denares).
+qstr_Find_the_robbers_and|Buscar a los ladrones y combatirlos en persona.
+qstr_Do_nothing.|No hacer nada.
+qstr_The_court_gives_you_|El tribunal os da la razón y el señor paga con los dientes apretados.
+qstr_The_court_puts_the_m|El tribunal aplaza el asunto 15 días.
