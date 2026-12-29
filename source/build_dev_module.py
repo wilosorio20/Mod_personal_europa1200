@@ -12,6 +12,8 @@ Rules for new content: append scripts, quests, menus, triggers and dialogs at
 the end of their lists. Inserting in the middle renumbers existing records, and
 the build refuses it. Added dialogs are then moved next to the lines of their
 state: NPC lines go before the existing ones, player lines before the last one.
+Append new global variables at the end of source/new_globals.txt and never
+remove or reorder its lines: saved games would read the wrong values.
 """
 import argparse
 import re
@@ -88,13 +90,19 @@ def tokens(record):
 
 def declare_new_variables(seeds, source):
     # The process_*.py scripts never declare globals, so list the new ones here.
-    known = set(seeds["variables.txt"].decode(ENC).split())
-    new = []
+    # Saved games store globals by position: new_globals.txt fixes the order.
+    ledger = source / "new_globals.txt"
+    new = read(ledger).split() if ledger.exists() else []
+    known = set(seeds["variables.txt"].decode(ENC).split()) | set(new)
+    missing = []
     for path in sorted(source.glob("module_*.py")):
         for name in re.findall(r'\(assign, "\$(\w+)"', read(path)):
             if name not in known:
                 known.add(name)
-                new.append(name)
+                missing.append(name)
+    if ledger.exists() and missing:
+        sys.exit("Append these globals at the end of source/new_globals.txt: " + " ".join(missing))
+    new += missing
     for seed, lines in (("variables.txt", new), ("variable_uses.txt", ["0"] * len(new))):
         text = seeds[seed].decode(ENC).rstrip("\n") + "\n"
         seeds[seed] = (text + "".join(line + "\n" for line in lines)).encode(ENC)

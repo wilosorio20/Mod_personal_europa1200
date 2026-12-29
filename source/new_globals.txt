@@ -1,0 +1,12 @@
+g_player_steward_rank
+g_player_town_house
+g_house_match_kind
+g_player_local_spouse
+g_player_spouse_home
+g_house_match_child
+g_house_ally
+g_service_result
+g_house_last_birth
+g_service_event
+g_house_children
+g_released_prisoners

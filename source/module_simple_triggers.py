@@ -2511,6 +2511,7 @@ simple_triggers = [
 
   (1,
   [
+    (call_script, "script_check_released_prisoners"),
     (try_for_parties, ":var0"),
       (party_slot_eq, ":var0", 0, 12),
       (party_get_slot, ":var1", ":var0", 233),
