@@ -9245,6 +9245,7 @@ scripts = [
       (store_sub, ":var2", ":var0", "itm_spice"),
       (val_add, ":var2", 250),
       (party_get_slot, ":var3", "$g_encountered_party", ":var2"),
+      (call_script, "script_trade_count_purchase", ":var0", ":var3"),
       (try_begin),
         (eq, ":var1", 0),
         (val_add, ":var3", 10),
@@ -9265,10 +9266,7 @@ scripts = [
       (store_sub, ":var2", ":var0", "itm_spice"),
       (val_add, ":var2", 250),
       (party_get_slot, ":var3", "$g_encountered_party", ":var2"),
-      (try_begin),
-        (eq, ":var1", 0),
-        (call_script, "script_trade_count_sale", ":var0", ":var3"),
-      (try_end),
+      (call_script, "script_trade_count_sale", ":var0", ":var3", ":var1"),
       (try_begin),
         (eq, ":var1", 0),
         (val_sub, ":var3", 15),
@@ -54557,7 +54555,8 @@ scripts = [
   # home), 260+c hour of the sale, 270+c escort, 280+c standing orders, 290+c
   # money invested, 300+c following the player, 310+c hour of departure, 320+c size of its orders,
   # 330+c gain agreed in percent;
-  # 800+g supply of the workshops in good g; 1000+t branch, 1100+t manager
+  # 800+g supply of the workshops in good g; 900+g reputation of purchases of
+  # good g, to be recovered by its sales; 1000+t branch, 1100+t manager
   # (child + 1), 1200+t monopoly; 1300+n child n manages town t + 1; 2000+v
   # product of village v (good + 1), 4000+v improvements, 6000+v stored value.
   # g = item - itm_spice, t = town - p_town_1_1, v = village - p_village_1_1.
@@ -54610,25 +54609,69 @@ scripts = [
     (try_end),
   ]),
 
-  # Trade made by hand: goods sold above their usual price give reputation.
+  # Reputation of one good traded by hand at a price above the usual one.
+  # INPUT: arg1 = item, arg2 = price. OUTPUT: reg0 = reputation.
+  ("trade_get_unit_reputation",
+  [
+    (store_script_param, ":item", 1),
+    (store_script_param, ":price", 2),
+    (store_item_value, ":gain", ":item"),
+    (val_sub, ":price", 1000),
+    (val_max, ":price", 0),
+    (val_mul, ":gain", ":price"),
+    (store_div, reg0, ":gain", 2000),
+  ]),
+
+  # Goods sold above their usual price give reputation, once the reputation of
+  # the same goods bought above it is recovered: buying back wins nothing.
+  # INPUT: arg1 = item, arg2 = price, arg3 = 1 if a purchase is returned.
   ("trade_count_sale",
+  [
+    (store_script_param, ":item", 1),
+    (store_script_param, ":price", 2),
+    (store_script_param, ":returned", 3),
+    (try_begin),
+      (is_between, "$g_encountered_party", "p_town_1_1", "p_castle_1_1"),
+      (try_begin),
+        (eq, ":returned", 1),
+        # The purchase was counted before the price rose.
+        (val_add, ":price", 5),
+      (try_end),
+      (call_script, "script_trade_get_unit_reputation", ":item", ":price"),
+      (assign, ":gain", reg0),
+      (store_sub, ":slot", ":item", "itm_spice"),
+      (val_add, ":slot", 900),
+      (quest_get_slot, ":debt", "qst_blank_quest_25", ":slot"),
+      (store_sub, ":left", ":debt", ":gain"),
+      (val_sub, ":gain", ":debt"),
+      (val_max, ":left", 0),
+      (quest_set_slot, "qst_blank_quest_25", ":slot", ":left"),
+      (eq, ":returned", 0),
+      (quest_get_slot, ":today", "qst_blank_quest_25", 103),
+      (store_sub, ":left", 300, ":today"),
+      (val_min, ":gain", ":left"),
+      (gt, ":gain", 0),
+      (val_add, ":today", ":gain"),
+      (quest_set_slot, "qst_blank_quest_25", 103, ":today"),
+      (call_script, "script_trade_add_reputation", ":gain"),
+    (try_end),
+  ]),
+
+  # INPUT: arg1 = item, arg2 = price.
+  ("trade_count_purchase",
   [
     (store_script_param, ":item", 1),
     (store_script_param, ":price", 2),
     (try_begin),
       (is_between, "$g_encountered_party", "p_town_1_1", "p_castle_1_1"),
-      (gt, ":price", 1000),
-      (quest_get_slot, ":today", "qst_blank_quest_25", 103),
-      (lt, ":today", 300),
-      (store_item_value, ":gain", ":item"),
-      (val_sub, ":price", 1000),
-      (val_mul, ":gain", ":price"),
-      (val_div, ":gain", 2000),
-      (store_sub, ":left", 300, ":today"),
-      (val_min, ":gain", ":left"),
-      (val_add, ":today", ":gain"),
-      (quest_set_slot, "qst_blank_quest_25", 103, ":today"),
-      (call_script, "script_trade_add_reputation", ":gain"),
+      # A sale lowers the price by 15 after it is counted.
+      (val_add, ":price", 15),
+      (call_script, "script_trade_get_unit_reputation", ":item", ":price"),
+      (store_sub, ":slot", ":item", "itm_spice"),
+      (val_add, ":slot", 900),
+      (quest_get_slot, ":debt", "qst_blank_quest_25", ":slot"),
+      (val_add, ":debt", reg0),
+      (quest_set_slot, "qst_blank_quest_25", ":slot", ":debt"),
     (try_end),
   ]),
 
@@ -54868,6 +54911,31 @@ scripts = [
     (assign, reg2, ":free"),
   ]),
 
+  # Stores do not survive a raid or the loss of the land. INPUT: arg1 = village.
+  # OUTPUT: reg0 = value in the stores.
+  ("trade_check_stores",
+  [
+    (store_script_param, ":village", 1),
+    (store_sub, ":slot", ":village", "p_village_1_1"),
+    (val_add, ":slot", 6000),
+    (quest_get_slot, ":stock", "qst_blank_quest_25", ":slot"),
+    (try_begin),
+      (gt, ":stock", 0),
+      (call_script, "script_trade_get_land", ":village"),
+      (try_begin),
+        (eq, reg0, 0),
+        (assign, ":stock", 0),
+      (else_try),
+        (neg|party_slot_eq, ":village", 35, 0),
+        (assign, ":stock", 0),
+        (str_store_party_name, s42, ":village"),
+        (display_log_message, "@Raiders have emptied your stores in {s42}.", 0xFF4444),
+      (try_end),
+      (quest_set_slot, "qst_blank_quest_25", ":slot", ":stock"),
+    (try_end),
+    (assign, reg0, ":stock"),
+  ]),
+
   # Takes goods of the lands of the player out of their stores.
   # INPUT: arg1 = town, arg2 = item, arg3 = money needed, arg4 = 1 to take them.
   # OUTPUT: reg0 = money saved.
@@ -54890,7 +54958,8 @@ scripts = [
       (quest_slot_eq, "qst_blank_quest_25", ":slot", ":good"),
       (party_slot_eq, ":village", 121, ":town"),
       (val_add, ":slot", 4000),
-      (quest_get_slot, ":stock", "qst_blank_quest_25", ":slot"),
+      (call_script, "script_trade_check_stores", ":village"),
+      (assign, ":stock", reg0),
       (gt, ":stock", 0),
       (store_mul, ":worth", ":stock", ":price"),
       (val_div, ":worth", 1000),
@@ -55098,6 +55167,16 @@ scripts = [
       (else_try),
         (this_or_next|eq, ":state", 2),
         (eq, ":state", 4),
+        (store_distance_to_party_from_party, ":distance", ":party", ":town"),
+        (gt, ":distance", 3),
+        # Taken away from its market, the caravan goes back before it sells.
+        (store_add, ":slot", ":caravan", 300),
+        (quest_set_slot, "qst_blank_quest_25", ":slot", 0),
+        (party_set_ai_behavior, ":party", ai_bhvr_travel_to_party),
+        (party_set_ai_object, ":party", ":town"),
+      (else_try),
+        (this_or_next|eq, ":state", 2),
+        (eq, ":state", 4),
         (ge, ":hours", ":sale"),
         # Nothing is sold in a besieged town.
         (neg|party_slot_ge, ":town", 54, 1),
@@ -55252,7 +55331,8 @@ scripts = [
     (try_for_range, ":village", "p_village_1_1", "p_salt_mine"),
       (store_sub, ":slot", ":village", "p_village_1_1"),
       (val_add, ":slot", 6000),
-      (quest_get_slot, ":stock", "qst_blank_quest_25", ":slot"),
+      (call_script, "script_trade_check_stores", ":village"),
+      (assign, ":stock", reg0),
       (gt, ":stock", 0),
       (store_sub, ":good_slot", ":slot", 4000),
       (quest_get_slot, ":good", "qst_blank_quest_25", ":good_slot"),
@@ -55377,13 +55457,6 @@ scripts = [
         (quest_set_slot, "qst_blank_quest_25", ":slot", 0),
         (quest_set_slot, "qst_blank_quest_25", ":stock_slot", 0),
       (else_try),
-        (neg|party_slot_eq, ":village", 35, 0),
-        (quest_get_slot, ":stock", "qst_blank_quest_25", ":stock_slot"),
-        (gt, ":stock", 0),
-        (quest_set_slot, "qst_blank_quest_25", ":stock_slot", 0),
-        (str_store_party_name, s42, ":village"),
-        (display_log_message, "@Raiders have emptied your stores in {s42}.", 0xFF4444),
-      (else_try),
         (party_slot_eq, ":village", 35, 0),
         (store_mul, ":limit", ":yield", 6),
         (quest_get_slot, ":stock", "qst_blank_quest_25", ":stock_slot"),
@@ -55462,6 +55535,9 @@ scripts = [
   [
     (store_current_day, ":day"),
     (quest_set_slot, "qst_blank_quest_25", 103, 0),
+    (try_for_range, ":village", "p_village_1_1", "p_salt_mine"),
+      (call_script, "script_trade_check_stores", ":village"),
+    (try_end),
     (store_mod, ":weekday", ":day", 7),
     (try_begin),
       (eq, ":weekday", 3),

@@ -30,3 +30,6 @@ Design assumptions (not requested literally): all prices, thresholds and chances
 - L6 Wedding menus: the first birth no longer waits up to 120 days for weddings before day 61 (leftover of 9fc63bb).
 - L7 Test options `test_family_trade` and `test_family_week` must be removed before a release.
 - L8 Risk: item 6 (no automated test in the repository covers these scripts; the simulator is a scratch file).
+- L9 (2026-12-29, user, verbatim): "has la revision que sugiere la IA" / "si corrige las fallas". Native review of d814327 approved with four advisory findings, all fixed: R4-001 caravans sold away from the market, R3-002 stores survived a raid or the loss of the land until the weekly check, R3-001 reputation by selling and buying back, R3-003 no repeatable test.
+- L10 The simulator lives in `tests/trade_sim` (`py -2.7 tests/trade_sim/test_trade.py`). RED: 6 of 12 checks failed before the fixes; GREEN: 12 of 12. Build exit 0 and installed in Dev. Not tested in game. Income depends a lot on the home town, so averages of five towns move between samples.
+- L11 Risk: none (only the trade scripts and their hooks in buying and selling goods, covered by the new checks).

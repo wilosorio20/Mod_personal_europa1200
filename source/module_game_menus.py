@@ -20294,6 +20294,10 @@ game_menus = [
           (assign, ":number", ":caravan"),
         (try_end),
         (ge, ":number", 0),
+        # Not while it sells its cargo in a town.
+        (store_add, ":slot", ":number", 250),
+        (this_or_next|quest_slot_eq, "qst_blank_quest_25", ":slot", 1),
+        (quest_slot_eq, "qst_blank_quest_25", ":slot", 3),
         (store_add, ":slot", ":number", 300),
         (quest_slot_eq, "qst_blank_quest_25", ":slot", 0),
       ],
