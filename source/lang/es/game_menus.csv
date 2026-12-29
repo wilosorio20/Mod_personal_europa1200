@@ -7,3 +7,34 @@ mno_estate_dismiss|Despedir a vuestros administradores.
 mno_estate_back|Volver al campamento.
 mno_village_day_labor|Trabajar un día en el campo ({reg8} denares).
 mno_town_day_labor|Cargar mercancías en el mercado durante un día ({reg8} denares).
+menu_community|Estáis en {s3}. Vuestra relación con su gente es {reg4} y vuestra posición social es {reg0}.^^La posición es lo que valoran las familias y los señores cuando pedís un matrimonio o un lugar entre ellos. El renombre cuenta, pero también las buenas relaciones, los negocios, el honor y la familia.
+menu_community_wedding|{s5}^^Este matrimonio es para toda la vida: ya no podréis cortejar a la nobleza. Vuestra pareja traerá ingresos e hijos a la casa. Vuestros hijos sí podrán casarse con nobles.
+menu_house_lineage|Posición social: {reg0}^Renombre {reg19}, amistades y ciudadanía {reg20}, negocios {reg21}, familia {reg22}, honor {reg23}.^^{s5}^{s7}^Granjas: {reg1}. Ingreso semanal de la casa: {reg18} denares.^^Hijos:{s6}^^150: un rey puede aceptar vuestro juramento, antes si os aprecia.^200: las familias nobles os toman en cuenta y los señores de vuestro reino pueden venderos una aldea.^350: hasta las damas más ambiciosas os aceptan.
+menu_house_child_wedding|{s10} tiene {reg5} años y desea casarse. Una familia de mercaderes ofrece una dote de 1000 denares. {s5}
+menu_house_birth|Buenas noticias de casa: ha nacido {reg6?una hija:un hijo} en vuestra familia. Se llama {s10}.
+menu_house_coming_of_age|{s10} ha alcanzado la mayoría de edad y quiere servir a vuestra casa. ¿Qué camino seguirá?
+mno_camp_house|Vuestra casa y linaje.
+mno_village_community|Vuestro lugar en esta comunidad.
+mno_town_community|Vuestro lugar en esta comunidad.
+mno_community_patron_village|Pagar la fiesta de la cosecha y ayudar a los pobres (300 denares, una vez por semana).
+mno_community_patron_town|Patrocinar a los gremios y a la iglesia (600 denares, una vez por semana).
+mno_community_farm|Comprar una granja aquí (1200 denares, relación 5).
+mno_community_citizen|Haceros ciudadano de esta ciudad (1000 denares, relación 10).
+mno_community_house|Comprar una casa para vuestra familia (3000 denares, solo ciudadanos).
+mno_community_marry_village|Casaros con alguien de una familia campesina (200 denares, relación 10).
+mno_community_marry_town|Casaros con alguien de una familia de mercaderes (1000 denares, relación 10, solo ciudadanos).
+mno_community_lordship|Comprar el señorío de esta aldea a {s4} ({reg9} denares, posición 200, relación 10 con el señor).
+mno_community_back|Volver.
+mno_community_wed_village|Celebrar la boda.
+mno_community_wed_town|Celebrar la boda.
+mno_community_wed_no|Pensarlo mejor.
+mno_house_undecided|Decidir el futuro de un hijo adulto.
+mno_house_marry_child|Concertar el matrimonio de {s10}.
+mno_house_back|Volver al campamento.
+mno_house_wed_merchant|Aceptar a la familia de mercaderes.
+mno_house_wed_noble|Sellar una alianza con la familia noble (2500 denares).
+mno_house_wed_wait|Esperar un enlace mejor.
+mno_house_birth_continue|Continuar...
+mno_house_path_arms|Las armas (renombre cada semana).
+mno_house_path_trade|Los negocios (120 denares por semana).
+mno_house_path_letters|Las letras (administrar 3 propiedades más).

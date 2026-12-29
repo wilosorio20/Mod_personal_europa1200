@@ -8550,6 +8550,7 @@ dialogs = [
       (gt, "$g_time_since_last_talk", 3),
       (troop_get_type, ":var0", "trp_player"),
       (eq, ":var0", 1),
+      (eq, "$g_player_local_spouse", 0),
       (troop_slot_eq, "trp_player", 30, -1),
       (troop_slot_eq, "trp_player", 34, -1),
       (troop_slot_eq, "$g_talk_troop", 30, -1),
@@ -9695,7 +9696,9 @@ dialogs = [
     [
       (eq, "$g_romantic_comment_made", 0),
       (ge, "$g_talk_troop_relation", 20),
-      (troop_slot_ge, "trp_player", 7, 250),
+      (call_script, "script_get_player_standing"),
+      (ge, reg0, 250),
+      (eq, "$g_player_local_spouse", 0),
       (neg|troop_slot_ge, "trp_player", 30, "trp_knight_1_1_wife"),
       (troop_get_type, ":var0", "trp_player"),
       (eq, ":var0", 0),
@@ -9728,7 +9731,9 @@ dialogs = [
     [
       (eq, "$g_romantic_comment_made", 0),
       (ge, "$g_talk_troop_relation", 20),
-      (troop_slot_ge, "trp_player", 7, 250),
+      (call_script, "script_get_player_standing"),
+      (ge, reg0, 250),
+      (eq, "$g_player_local_spouse", 0),
       (assign, ":var0", 0),
       (neg|troop_slot_ge, "trp_player", 30, "trp_knight_1_1_wife"),
       (troop_get_type, ":var1", "trp_player"),
@@ -14557,12 +14562,13 @@ dialogs = [
     "Splendid news, my young man -- I shall be proud to have you in our family. Now, let us talk the terms of the marriage. As per our custom, the two of us must make sure that {s11} has sufficient finances to support herself, in the event of any unforeseen circumstances..",
     "lord_marriage_permission_endowment",
     [
-      (troop_get_slot, ":var0", "trp_player", 7),
+      (call_script, "script_get_player_standing"),
+      (assign, ":var0", reg0),
       (troop_get_slot, ":var1", "$g_talk_troop", 7),
-      (store_mul, "$marriage_dowry", ":var0", 20),
-      (val_min, "$marriage_dowry", 20000),
-      (store_mul, "$marriage_dower", ":var1", 20),
-      (val_min, "$marriage_dower", 20000),
+      (store_mul, "$marriage_dowry", ":var0", 10),
+      (val_min, "$marriage_dowry", 8000),
+      (store_mul, "$marriage_dower", ":var1", 10),
+      (val_min, "$marriage_dower", 8000),
     ]],
 
   [anyone, "lord_marriage_permission_endowment",
@@ -14740,6 +14746,7 @@ dialogs = [
 
   [plyr|anyone, "lord_talk_ask_something_2",
     [
+      (eq, "$g_player_local_spouse", 0),
       (neg|troop_slot_eq, "$g_talk_troop", 38, 1),
       (neg|troop_slot_ge, "trp_player", 30, "trp_npc1"),
       (troop_get_type, ":var0", "$g_talk_troop"),
@@ -16530,7 +16537,8 @@ dialogs = [
   [anyone, "lord_ask_enter_service",
     [
       (assign, "$g_invite_offered_center", -1),
-      (troop_get_slot, ":var0", "trp_player", 7),
+      (call_script, "script_get_player_standing"),
+      (assign, ":var0", reg0),
       (store_mul, ":var1", "$g_talk_troop_effective_relation", 5),
       (val_add, ":var1", ":var0"),
       (call_script, "script_get_number_of_hero_centers", "trp_player"),
@@ -24378,7 +24386,8 @@ dialogs = [
   [anyone, "lady_suggest_elope",
     [
       (troop_slot_eq, "$g_talk_troop", 52, 24),
-      (neg|troop_slot_ge, "trp_player", 7, 350),
+      (call_script, "script_get_player_standing"),
+      (lt, reg0, 350),
     ],
     "Ah {playername}, you must realize. You are still finding your way in the world. I have great affection for you, {playername}, but I will not consign myself to obscurity.",
     "lady_conclude_relationship",
@@ -24646,6 +24655,7 @@ dialogs = [
     [
       (troop_get_type, ":var0", "trp_player"),
       (eq, ":var0", 0),
+      (eq, "$g_player_local_spouse", 0),
       (troop_slot_eq, "$g_talk_troop", 5, 1),
       (troop_slot_eq, "$g_talk_troop", 30, -1),
       (neg|troop_slot_ge, "trp_player", 30, "trp_npc1"),
@@ -24853,6 +24863,7 @@ dialogs = [
 
   [plyr|anyone, "lady_talk",
     [
+      (eq, "$g_player_local_spouse", 0),
       (neg|check_quest_active, "qst_formal_marriage_proposal"),
       (neg|troop_slot_ge, "trp_player", 34, "trp_npc1"),
       (neg|troop_slot_ge, "trp_player", 30, "trp_npc1"),
@@ -24888,7 +24899,8 @@ dialogs = [
   [anyone, "lady_marriage_discussion",
     [
       (troop_slot_eq, "$g_talk_troop", 52, 24),
-      (neg|troop_slot_ge, "trp_player", 7, 350),
+      (call_script, "script_get_player_standing"),
+      (lt, reg0, 350),
     ],
     "It is good to hear that you are thinking seriously about the future. However, I would like to see you rise a little further in the world before I am ready to commit to marry you.",
     "lady_proposal_refused",

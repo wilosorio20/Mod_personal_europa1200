@@ -173,6 +173,7 @@ simple_triggers = [
       (val_sub, ":var1", ":var3"),
       (faction_set_slot, ":var0", 99, ":var1"),
     (try_end),
+    (call_script, "script_house_daily_events"),
   ]),
 
   (51,

@@ -17,3 +17,46 @@ dlga_mayor_talk:starter_mayor_paid|Os traigo una carta del anciano de una aldea.
 dlga_mayor_talk:starter_mayor_paid.1|Os traigo una carta de otro jefe de gremio.
 dlga_mayor_talk:starter_mayor_paid.2|Aquí tenéis las cuentas de la aldea que pedisteis.
 dlga_starter_mayor_paid:mayor_pretalk|Sellada y seca, como debe ser. Aquí tenéis vuestro dinero. Cuesta encontrar gente de fiar, así que volved cuando queráis.
+dlga_merchant_quest_requested:merchant_quest_brief.6|En realidad, estaba buscando alguien de fiar que pudiera ayudarme a llevar a cabo una importante misión. Un grupo de bandidos han secuestrado a la hija de un amigo mío y la retienen para cobrar el rescate. Mi amigo está dispuesto a pagarles, pero necesitamos a alguien que les lleve el dinero a esos sinvergüenzas y traiga a la damisela de vuelta sana y salva.
+dlga_merchant_quest_requested:merchant_quest_brief.5|En realidad, estaba buscando a alguien de fiar dispuesto a enfrentarse a un grupo de barones ladrones que asaltan a nuestros mercaderes. Tal vez vos podáis ayudarnos...
+dlga_start:close_window.13|Ya os he contado todo lo que sé. ¡Ahora marchaos!
+dlga_start:close_window.14|Muy bien. Lo habéis conseguido. No tengo nada más que decir.
+dlga_start:close_window.15|Es maravilloso... ¡En breve estaremos casados! Aunque debo deciros que, según nuestras costumbres, los prometidos no deben hablar solos hasta estar casados.
+dlga_start:close_window.16|Oh, {playername}, puede que no conozcáis nuestras costumbres, pero esperaba que esperado que alguien os lo hubiera dicho... Por favor, hablad con mi {s11}, {s4}.
+dlga_start:close_window.17|No sé dónde encontrar a mi {s11} {s10}, que según las tradiciones es quien debe presidir nuestra boda. Tal vez debamos esperar hasta que alguien lo encuentre...
+dlga_start:close_window.18|El honorable {s12} ha accedido a permitirnos regresar a nuestras familias. Comenzaremos el viaje cuanto antes.
+dlga_start:close_window.19|Pronto saldremos hacia {s4}. Es bueno saber que ciertas personas aún tienen sentido del honor.
+dlga_start:close_window.20|Bueno, {playername}, habéis tenido un duelo con {s10} y habéis perdido. De acuerdo con nuestras costumbres y tradiciones, no puedo volver a recibiros. Adiós, {playername}.
+dlga_start:close_window.21|Ah, {playername}. Me alegro de volver a veros. Sin embargo, creo que se me requiere en otro sitio.
+dlga_start:close_window.22|¡Allí! Puedo ver los muros de {s3} en la distancia. Hemos llegado sanos y salvos. Tomad estos {reg3} denares, como prometí. Espero que podamos viajar nuevamente juntos en otra oportunidad.
+dlga_start:close_window.23|¡Idos de aquí antes de que pierda la paciencia!
+dlga_start:close_window.24|Habéis llegado a tiempo. Unamos nuestras fuerzas y demos una lección a nuestros enemigos.
+dlga_start:close_window.25|Estáis cometiendo un grave error al luchar contra nosotros.
+dlga_start:close_window.26|¡Otra vez habéis salvado nuestras vidas, {playername}! Os lo agradezco de todo corazón. {s43}
+dlga_start:close_window.27|¡Habéis llegado justo a tiempo, {playername}! ¡Muchísimas gracias! {s43}
+dlga_start:close_window.28|Habéis llegado justo a tiempo, {playername}. No olvidaré lo que hicisteis por mí. {s43}
+dlga_start:close_window.29|Me alegro de veros, {playername}. {s43}
+dlga_start:close_window.30|{s43}
+dlga_start:close_window.31|{s43}
+dlga_start:close_window.32|Gracias por vuestra ayuda {señor/señora}. Habéis salvado {reg1?nuestras vidas:mi vida}.
+dlga_start:close_window.33|Gracias por vuestra ayuda {señor/señora}. Las cosas se estaban poniendo feas, pero todo cambió cuando llegasteis.
+dlga_start:close_window.34|Gracias por vuestra ayuda, {señor/señora}. Qué suerte que estuvierais cerca.
+dlga_start:close_window.35|No os preocupéis, {señor/señora}, voy ahora mismo.
+dlga_start:close_window.36|Gracias por ayudarnos, {señor/señora}. ¡Aplastad a esos bandidos!
+dlga_start:close_window.37|El resto del camino lo podemos hacer solos. Gracias.
+dlga_start:close_window.38|Bueno, casi hemos llegado a {s21}. El resto del camino lo podemos hacer solos. Aquí tenéis vuestra paga... {reg14} denares. Gracias por escoltarnos. Buena suerte.
+dlga_start:close_window.39|¡Mis más sinceras gracias por traerme de vuelta! Estoy deseando ver a mi familia. Adiós.
+dlga_start:close_window.40|Gracias por sacarme de allí, {playername}. Creo que aquí podré vivir en paz.
+dlga_start:lord_start.1|Mi señora, si deseáis casaros, podemos acudir al banquete de {s4} para intercambiar nuestros votos ante los señores del reino.
+dlga_start:lord_start.2|Mi señora, me canso de esperar a que se reúnan los señores del reino. Quizás debamos aprovechar la primera ocasión para casarnos, en cualquier salón que nos abra sus puertas.
+dlga_start:lord_start.3|Mi señora, me canso de esperar a que se reúnan los señores del reino. Quizás debamos aprovechar la primera ocasión para casarnos, en cualquier salón que nos abra sus puertas.
+dlga_start:lord_start.4|¿Sí, esposa mía?
+dlga_start:lord_start.5|Sí, {señor/mi señora}?
+dlga_start:lord_start.6|Es bueno veros, camarada.
+dlga_start:lord_start.7|Mi señor, estoy tan feliz de veros nuevamente...
+dlga_start:lord_start.8|Mi señor, siempre seré vuestro humilde servidor.
+dlga_start:lord_start.9|Pero si es mi valiente {playername}...
+dlga_lord_start:lord_talk.1|A vuestra salud, {señor/Majestad}. Que vuestro reinado sea largo. ¿Qué ordenáis?
+dlga_lord_start:lord_talk.2|¿Cuál es vuestro deseo?
+dlga_lord_start:lord_talk.3|Os doy la bienvenida en esta feliz ocasión. Y ahora, ¿qué deseáis?
+dlga_lord_start:lord_talk.4|Brindemos con un {s5} a la salud de nuestro anfitrión, {s4}. Y ahora, ¿qué deseais?
