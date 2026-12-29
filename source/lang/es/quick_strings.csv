@@ -29,3 +29,79 @@ qstr__manages_the_estates|, administra las propiedades
 qstr_{s6}^{s10}_{reg5}_ye|{s6}^{s10}, {reg5} años{s8}{reg7?, con matrimonio concertado:}.
 qstr_The_family_of_{s4}_t|La familia de {s4}, el señor que mejor os considera, aceptaría el enlace por 2500 denares si vuestra posición fuera de 200 o más.
 qstr_No_noble_family_is_w|Ninguna familia noble os tiene en buena estima.
+qstr_Service_record:_meri|Hoja de servicio: mérito {reg11}, estima de vuestros compañeros {reg12}.
+qstr_News_from_home:_a_ch|Noticias de casa: ha nacido en vuestra familia {s10}.
+qstr_Your_commander_has_n|Vuestro comandante se ha fijado en cómo habéis luchado.
+qstr_Your_office_in_the_a|Vuestro cargo en el ejército os paga {reg8} denares.
+qstr_You_receive_{reg8}_d|Recibís {reg8} denares por vuestros méritos en el servicio.
+qstr_{reg8}_of_your_comra|{reg8} de vuestros compañeros dejan el ejército para seguiros.
+qstr_a_sergeant|sargento
+qstr_quartermaster_of_the|intendente del ejército
+qstr_captain_of_the_house|capitán de la mesnada
+qstr_a_common_soldier|soldado raso
+qstr_his_lands|sus tierras
+qstr_Money_is_missing_fro|Falta dinero en la bolsa de la compañía y los hombres acusan a un compañero vuestro. Él jura que es inocente.
+qstr_Speak_in_his_defence|Hablar en su defensa.
+qstr_Pay_what_is_missing_|Pagar vos lo que falta (50 denares).
+qstr_Stay_out_of_it.|No meterse.
+qstr_Hungry_soldiers_want|Unos soldados hambrientos quieren vaciar esta noche el granero de un campesino. Os piden que vayáis con ellos.
+qstr_Stand_at_the_door_an|Plantarse en la puerta y detenerlos.
+qstr_Go_with_them.|Ir con ellos.
+qstr_Report_them_to_the_o|Denunciarlos ante los oficiales.
+qstr_A_bully_of_another_c|Un matón de otra compañía se burla de vos delante de todos y os reta a una pelea a puñetazos.
+qstr_Accept_the_fight.|Aceptar la pelea.
+qstr_Laugh_it_off.|Tomarlo a risa.
+qstr_Report_him_to_the_of|Denunciarlo ante los oficiales.
+qstr_Your_lord_asks_the_m|Vuestro señor pregunta a los hombres junto al fuego qué harían ellos en esta campaña, y os mira.
+qstr_Say_what_you_really_|Decir lo que pensáis de verdad.
+qstr_Praise_his_plans.|Alabar sus planes.
+qstr_Keep_quiet.|Guardar silencio.
+qstr_A_comrade_has_lost_a|Un compañero ha perdido una mano y debe volver a casa. Su familia vivía de su paga.
+qstr_Give_him_100_denars.|Darle 100 denares.
+qstr_Pass_the_hat_around_|Pasar el sombrero por la compañía.
+qstr_Wish_him_luck.|Desearle suerte.
+qstr_You_spend_the_day_at|Pasáis el día en los postes de entrenamiento con hombres que han visto muchas batallas. Os duelen los brazos, pero aprendéis.
+qstr_You_catch_a_thief_am|A medianoche atrapáis a un ladrón entre las tiendas. Los oficiales os dan 30 denares.
+qstr_The_night_is_long_co|La noche es larga, fría y tranquila. El sargento os encuentra despierto al amanecer.
+qstr_You_return_with_sack|Volvéis con sacos de grano y pan, y la compañía cena bien esta noche.
+qstr_The_land_has_been_st|La tierra ya ha sido esquilmada. Volvéis con las manos vacías.
+qstr_You_clean_wounds_and|Limpiáis heridas y cambiáis vendas hasta que oscurece. Los hombres no lo olvidarán.
+qstr_The_dice_love_you_to|Los dados os quieren esta noche. Ganáis 20 denares y algunos amigos.
+qstr_The_dice_hate_you_to|Los dados os odian esta noche. Perdéis 20 denares, pero la compañía es buena.
+qstr_You_count_the_banner|Contáis los estandartes del enemigo desde una colina y volvéis sin ser visto. Vuestro señor os paga 80 denares.
+qstr_A_patrol_finds_you._|Una patrulla os descubre. Escapáis con una herida de flecha y sin noticias.
+qstr_The_carts_burn_behin|Los carros arden a vuestra espalda. Vuestra parte del botín es de 200 denares.
+qstr_The_escort_was_stron|La escolta era más fuerte de lo esperado. Vuestros compañeros os traen a cuestas.
+qstr_You_agree_on_a_fair_|Acordáis un precio justo y los carros os siguen al campamento. Os quedáis 60 denares.
+qstr_The_elders_send_you_|Los ancianos os despiden y vuestro señor debe pagar el doble por el grano.
+qstr_Your_words_convince_|Vuestras palabras convencen a los oficiales y aparece el verdadero ladrón. Vuestro compañero os debe el cuello.
+qstr_Nobody_believes_you_|Nadie os cree, y los oficiales se preguntan qué teníais vos que ver con ello.
+qstr_You_put_the_coins_on|Ponéis las monedas sobre la mesa y el asunto queda olvidado.
+qstr_He_is_flogged_at_daw|Lo azotan al amanecer. Algunos hombres os vieron apartar la mirada.
+qstr_They_curse_you_and_g|Os maldicen y vuelven a sus tiendas. Por la mañana el campesino os besa la mano.
+qstr_You_eat_well_and_sha|Coméis bien y os tocan 80 denares. El campesino llora en la puerta.
+qstr_The_culprits_are_pun|Los culpables son castigados. Los oficiales os lo agradecen y los hombres callan cuando pasáis.
+qstr_He_goes_down_and_doe|Cae y no se levanta. Todo el campamento habla de ello.
+qstr_You_wake_up_with_a_c|Despertáis con un paño frío en la cara, pero nadie os llama cobarde.
+qstr_Some_laugh_with_you_|Unos ríen con vos, y otros se ríen de vos.
+qstr_Your_lord_listens_un|Vuestro señor escucha hasta el final y asiente. Al día siguiente os llama por vuestro nombre.
+qstr_Your_lord_frowns._It|Vuestro señor frunce el ceño. No era lo que quería oír.
+qstr_Your_lord_smiles._Yo|Vuestro señor sonríe. Vuestros compañeros, no.
+qstr_The_moment_passes_an|El momento pasa y el ejército sigue su marcha.
+qstr_He_cannot_speak._The|No puede ni hablar. Los hombres lo ven y lo recuerdan.
+qstr_Every_man_gives_some|Cada hombre da algo, y él se marcha con la bolsa llena.
+qstr_It_has_been_long_sin|Hace mucho de la última paga. El sombrero vuelve casi vacío.
+qstr_You_are_a_sergeant_n|Ya sois sargento. Ganáis 50 denares más por semana y podéis entrenar a los reclutas.
+qstr_The_keys_of_the_army|Las llaves del arca del ejército son vuestras. Ganáis 120 denares más por semana.
+qstr_You_are_captain_of_t|Sois capitán de la mesnada. Ganáis 250 denares más por semana y vuestro nombre empieza a conocerse.
+qstr_The_recruits_sweat_u|Los reclutas sudan bajo vuestras órdenes y el ejército es más fuerte por ello.
+qstr_Every_coin_is_in_its|Cada moneda está en su sitio, y vuestro señor lo sabe.
+qstr_Two_hundred_denars_c|Doscientos denares cambian de manos y nadie cuenta el arca dos veces.
+qstr_The_clerk_had_counte|El escribano había contado el arca dos veces. Perdéis vuestro cargo y la confianza de vuestro señor.
+qstr_Ten_young_men_join_t|Diez jóvenes se unen al estandarte de vuestro señor.
+qstr_Your_lord_hands_you_|Vuestro señor os entrega una bolsa de 250 denares.
+qstr_Your_lord_praises_yo|Vuestro señor os elogia ante sus invitados, y la historia corre de boca en boca.
+qstr_A_clerk_writes_your_|Un escribano anota vuestro nombre junto a una granja. Su renta os llegará cada semana.
+qstr_You_kneel_before_you|Os arrodilláis ante vuestro señor y os levantáis caballero. Las casas nobles os verán con otros ojos.
+qstr_The_army_marches_on.|El ejército sigue su marcha.
+qstr_{!}TEST:_character_r|{!}PRUEBA: personaje al máximo, amistad con {reg8} lugares cercanos y sus señores.

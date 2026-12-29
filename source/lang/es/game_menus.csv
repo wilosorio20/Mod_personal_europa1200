@@ -38,3 +38,44 @@ mno_house_birth_continue|Continuar...
 mno_house_path_arms|Las armas (renombre cada semana).
 mno_house_path_trade|Los negocios (120 denares por semana).
 mno_house_path_letters|Las letras (administrar 3 propiedades más).
+menu_service_life|Servís a {s6} como {s7}.^^Mérito: {reg11}^Estima de vuestros compañeros: {reg12}^Paga semanal de vuestro cargo: {reg13} denares^^El mérito se gana con tareas, misiones y batallas. Abre el camino a los cargos y puede gastarse en recompensas. Al licenciaros, cada punto que os quede vale 5 denares, y los compañeros que os estiman pueden seguiros.
+menu_service_duties|Los sargentos reparten el trabajo del día. ¿Qué hacéis?
+menu_service_missions|{s6} necesita voluntarios. Si una misión fracasa, podéis acabar herido. Vuestras habilidades y la ayuda de vuestros compañeros mejoran las probabilidades.
+menu_service_office|Los hombres esperan vuestras órdenes.
+menu_service_rewards|Tenéis {reg11} puntos de mérito. ¿Qué le pedís a {s6}? Las recompensas gastan mérito, pero conserváis vuestro cargo.
+menu_service_event|{s10}
+menu_service_result|{s10}
+mno_camp_test_army|{!}PRUEBA: oro, ejército, nivel máximo y amigos cercanos.
+mno_service_life|Vida en el ejército: tareas, cargos y recompensas.
+mno_service_go_duties|Hacer una tarea en el campamento (una vez al día).
+mno_service_go_missions|Ofreceros para una misión (cada cinco días).
+mno_service_go_office|Atender vuestro cargo (cada tres días).
+mno_service_rise_sergeant|Pedir el puesto de sargento (mérito 30, estima 10, liderazgo 1).
+mno_service_rise_quartermaster|Pedir el puesto de intendente (mérito 80, comercio 2).
+mno_service_rise_captain|Pedir el puesto de capitán (mérito 160, liderazgo 4, relación 15 con vuestro señor).
+mno_service_go_rewards|Pedir una recompensa.
+mno_service_life_back|Volver.
+mno_service_duty_drill|Entrenar con los veteranos (experiencia).
+mno_service_duty_watch|Hacer la guardia nocturna (mérito; ayuda tener buena vista).
+mno_service_duty_forage|Buscar provisiones para el ejército (ayuda la habilidad de explorar).
+mno_service_duty_wounded|Cuidar a los heridos (tratar heridas, primeros auxilios o cirugía 1).
+mno_service_duty_dice|Escaquearos y jugar a los dados (20 denares).
+mno_service_duties_back|Volver.
+mno_service_mission_scout|Explorar por delante del ejército ({reg14}% de éxito; otear, explorar).
+mno_service_mission_raid|Asaltar un convoy enemigo ({reg15}% de éxito; nivel, potencia de golpe, táctica).
+mno_service_mission_supplies|Negociar víveres con las aldeas ({reg16}% de éxito; persuasión, comercio).
+mno_service_missions_back|Volver.
+mno_service_office_train|Entrenar a los reclutas del ejército (ayudan instruir y liderazgo).
+mno_service_office_accounts|Llevar las cuentas con honradez.
+mno_service_office_skim|Quedaros una parte de la bolsa (200 denares, os pueden descubrir).
+mno_service_office_recruit|Reclutar diez hombres para vuestro señor (300 denares).
+mno_service_office_back|Volver.
+mno_service_reward_purse|Una bolsa de 250 denares (25 de mérito).
+mno_service_reward_praise|Un elogio público ante los señores: renombre y favor (50 de mérito).
+mno_service_reward_farm|Una granja en {s4} (120 de mérito, sargento).
+mno_service_reward_knight|Ser armado caballero (200 de mérito, capitán): 50 puntos de posición social.
+mno_service_rewards_back|Volver.
+mno_service_event_1|{s11}
+mno_service_event_2|{s12}
+mno_service_event_3|{s13}
+mno_service_result_continue|Continuar...

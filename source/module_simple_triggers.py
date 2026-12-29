@@ -174,6 +174,7 @@ simple_triggers = [
       (faction_set_slot, ":var0", 99, ":var1"),
     (try_end),
     (call_script, "script_house_daily_events"),
+    (call_script, "script_service_daily_events"),
   ]),
 
   (51,
@@ -2494,6 +2495,7 @@ simple_triggers = [
     (eq, "$freelancer_state", 1),
     (set_camera_follow_party, "$enlisted_party"),
     (party_relocate_near_party, "p_main_party", "$enlisted_party", 1),
+    (call_script, "script_service_check_battle"),
     (assign, ":var0", 0),
     (troop_get_inventory_capacity, ":var1", "trp_player"),
     (try_for_range, ":var2", 0, ":var1"),
