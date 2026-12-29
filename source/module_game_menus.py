@@ -2285,6 +2285,15 @@ game_menus = [
       ]
       ),
 
+      # Test helper for the family system: remove before releasing the mod.
+      ("camp_test_family",
+      [],
+      "{!}TEST:_Hasten_the_family.",
+      [
+        (jump_to_menu, "mnu_test_family"),
+      ]
+      ),
+
       ("camp_cheat",
       [
         (ge, "$cheat_mode", 1),
@@ -15423,6 +15432,15 @@ game_menus = [
       ]
       ),
 
+      # Test helper for the family system: remove before releasing the mod.
+      ("soldier_test_family",
+      [],
+      "{!}TEST:_Hasten_the_family.",
+      [
+        (jump_to_menu, "mnu_test_family"),
+      ]
+      ),
+
       ("return_to_duty",
       [
         (party_get_battle_opponent, ":var0", "$enlisted_party"),
@@ -19213,6 +19231,85 @@ game_menus = [
       "Continue...",
       [
         (call_script, "script_service_resume"),
+      ]
+      ),
+
+    ],
+  ),
+
+  # Test helper for the family system: remove before releasing the mod.
+  ("test_family", 0,
+    "{!}TEST: family. {s5}^^Children:{s6}",
+    "none",
+    [
+      (str_store_string, s5, "@You are married."),
+      (try_begin),
+        (le, "$g_player_local_spouse", 0),
+        (neg|troop_slot_ge, "trp_player", 30, "trp_npc1"),
+        (str_store_string, s5, "@{!}You are not married: children are only born after the wedding."),
+      (try_end),
+      (str_store_string, s6, "@ none yet."),
+      (try_begin),
+        (gt, "$g_house_children", 0),
+        (str_clear, s6),
+      (try_end),
+      (try_for_range, ":child", 0, "$g_house_children"),
+        (call_script, "script_get_house_child", ":child"),
+        (str_store_string, s6, "@{!}{s6}^{s10}, {reg5} years old"),
+      (try_end),
+    ],
+    [
+      ("test_family_birth",
+      [
+        (this_or_next|gt, "$g_player_local_spouse", 0),
+        (troop_slot_ge, "trp_player", 30, "trp_npc1"),
+        (lt, "$g_house_children", 5),
+      ],
+      "{!}A_child_is_born_now.",
+      [
+        (call_script, "script_house_add_child"),
+        (jump_to_menu, "mnu_test_family"),
+      ]
+      ),
+
+      ("test_family_grow",
+      [
+        (assign, ":young", 0),
+        (try_for_range, ":child", 0, "$g_house_children"),
+          (call_script, "script_get_house_child", ":child"),
+          (lt, reg5, 18),
+          (assign, ":young", 1),
+        (try_end),
+        (eq, ":young", 1),
+      ],
+      "{!}The_children_grow_6_years.",
+      [
+        (call_script, "script_test_grow_children"),
+        (jump_to_menu, "mnu_test_family"),
+      ]
+      ),
+
+      # The menus of the house return to the camp, which is closed in service.
+      ("test_family_house",
+      [
+        (neq, "$freelancer_state", 1),
+      ],
+      "{!}See_your_house_and_lineage.",
+      [
+        (jump_to_menu, "mnu_house_lineage"),
+      ]
+      ),
+
+      ("test_family_back",
+      [],
+      "{!}Back.",
+      [
+        (try_begin),
+          (eq, "$freelancer_state", 1),
+          (jump_to_menu, "mnu_world_map_soldier"),
+        (else_try),
+          (jump_to_menu, "mnu_camp"),
+        (try_end),
       ]
       ),
 

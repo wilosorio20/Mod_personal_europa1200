@@ -79,3 +79,10 @@ mno_service_event_1|{s11}
 mno_service_event_2|{s12}
 mno_service_event_3|{s13}
 mno_service_result_continue|Continuar...
+mno_camp_test_family|{!}PRUEBA: adelantar la familia.
+mno_soldier_test_family|{!}PRUEBA: adelantar la familia.
+menu_test_family|{!}PRUEBA: familia. {s5}^^Hijos:{s6}
+mno_test_family_birth|{!}Nace un hijo ahora.
+mno_test_family_grow|{!}Los hijos crecen 6 años.
+mno_test_family_house|{!}Ver vuestra casa y linaje.
+mno_test_family_back|{!}Volver.

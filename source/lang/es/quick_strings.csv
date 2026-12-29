@@ -105,3 +105,6 @@ qstr_A_clerk_writes_your_|Un escribano anota vuestro nombre junto a una granja. 
 qstr_You_kneel_before_you|Os arrodilláis ante vuestro señor y os levantáis caballero. Las casas nobles os verán con otros ojos.
 qstr_The_army_marches_on.|El ejército sigue su marcha.
 qstr_{!}TEST:_character_r|{!}PRUEBA: personaje al máximo, amistad con {reg8} lugares cercanos y sus señores.
+qstr_You_are_married.|Estáis casado.
+qstr_{!}You_are_not_marri|{!}No estáis casado: los hijos solo nacen después de la boda.
+qstr_{!}{s6}^{s10}_{reg5}|{!}{s6}^{s10}, {reg5} años

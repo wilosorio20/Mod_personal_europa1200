@@ -53940,7 +53940,11 @@ scripts = [
         # Counts from the wedding; a child is never born in the first 60 days.
         (eq, "$g_house_last_birth", 0),
         (store_sub, "$g_house_last_birth", ":day", 60),
-        (val_max, "$g_house_last_birth", 1),
+        (try_begin),
+          # 0 means that the count has not started.
+          (eq, "$g_house_last_birth", 0),
+          (assign, "$g_house_last_birth", -1),
+        (try_end),
       (try_end),
       (lt, "$g_house_children", 5),
       (neq, "$g_player_is_captive", 1),
@@ -53948,15 +53952,8 @@ scripts = [
       (ge, ":wait", 120),
       (store_random_in_range, ":chance", 0, 100),
       (lt, ":chance", 4),
-      (store_add, ":slot", "$g_house_children", 100),
-      (quest_set_slot, "qst_blank_quest_27", ":slot", ":day"),
-      (store_random_in_range, ":daughter", 0, 2),
-      (store_add, ":slot", "$g_house_children", 110),
-      (quest_set_slot, "qst_blank_quest_27", ":slot", ":daughter"),
-      (assign, "$g_house_last_birth", ":day"),
-      (assign, ":newborn", "$g_house_children"),
-      (store_add, ":children", ":newborn", 1),
-      (assign, "$g_house_children", ":children"),
+      (call_script, "script_house_add_child"),
+      (assign, ":newborn", reg0),
       (call_script, "script_add_notification_menu", "mnu_house_birth", ":newborn", 0),
       (try_begin),
         # Notification menus are not shown while serving in an army.
@@ -54431,6 +54428,42 @@ scripts = [
     (set_show_messages, 1),
     (assign, reg8, ":places"),
     (display_message, "@{!}TEST: character raised to the maximum, friendship with {reg8} nearby places and their lords."),
+  ]),
+
+  # Adds a newborn to the house; the caller checks the limit of five.
+  # OUTPUT: reg0 = child.
+  ("house_add_child",
+  [
+    (store_current_day, ":day"),
+    (assign, ":newborn", "$g_house_children"),
+    (store_add, ":slot", ":newborn", 100),
+    (quest_set_slot, "qst_blank_quest_27", ":slot", ":day"),
+    (store_random_in_range, ":daughter", 0, 2),
+    (store_add, ":slot", ":newborn", 110),
+    (quest_set_slot, "qst_blank_quest_27", ":slot", ":daughter"),
+    (assign, "$g_house_last_birth", ":day"),
+    (store_add, ":children", ":newborn", 1),
+    (assign, "$g_house_children", ":children"),
+    (assign, reg0, ":newborn"),
+  ]),
+
+  # Test helper used by the menu test_family: remove before releasing the mod.
+  # Children under 18 grow 6 years; those who come of age wait for a decision.
+  ("test_grow_children",
+  [
+    (try_for_range, ":child", 0, "$g_house_children"),
+      (call_script, "script_get_house_child", ":child"),
+      (lt, reg5, 18),
+      (store_add, ":slot", ":child", 100),
+      (quest_get_slot, ":born", "qst_blank_quest_27", ":slot"),
+      (val_sub, ":born", 90),
+      (quest_set_slot, "qst_blank_quest_27", ":slot", ":born"),
+      (call_script, "script_get_house_child", ":child"),
+      (ge, reg5, 18),
+      (store_add, ":slot", ":child", 120),
+      (quest_slot_eq, "qst_blank_quest_27", ":slot", 0),
+      (quest_set_slot, "qst_blank_quest_27", ":slot", -1),
+    (try_end),
   ]),
 
 ]
