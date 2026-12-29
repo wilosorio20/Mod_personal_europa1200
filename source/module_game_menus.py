@@ -15343,7 +15343,7 @@ game_menus = [
     "What do you need to do soldier?",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_world_map"),
+      (set_background_mesh, "mesh_pic_camp"),
       (troop_get_slot, "$enlisted_party", "$enlisted_lord", 10),
     ],
     [
@@ -15443,7 +15443,7 @@ game_menus = [
     "Your request for a meeting is relayed to your commander's camp, and finally {s6} appears from his tent to speak with you.",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_world_map"),
+      (set_background_mesh, "mesh_pic_camp"),
       (str_store_troop_name, s6, "$enlisted_lord"),
     ],
     [
@@ -15481,7 +15481,7 @@ game_menus = [
     "Are you sure you want to revolt?",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_rebel"),
+      (set_background_mesh, "mesh_pic_mb_warrior_1"),
       (str_store_troop_name, s6, "$enlisted_lord"),
     ],
     [
@@ -15507,7 +15507,7 @@ game_menus = [
     "Do you want to release the prisoners to help your men?",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_rebel"),
+      (set_background_mesh, "mesh_pic_mb_warrior_1"),
       (assign, "$cant_leave_encounter", 1),
       (call_script, "script_freelancer_detach_party"),
       (call_script, "script_event_player_deserts"),
@@ -15559,7 +15559,7 @@ game_menus = [
     "Do you want to desert?",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_desert"),
+      (set_background_mesh, "mesh_pic_deserters"),
     ],
     [
       ("confirm_desert",
@@ -15584,7 +15584,7 @@ game_menus = [
     "While in the army you've made some good friends. Some could possibly follow you.",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_desert"),
+      (set_background_mesh, "mesh_pic_deserters"),
       (call_script, "script_freelancer_detach_party"),
       (call_script, "script_event_player_deserts"),
     ],
@@ -15632,7 +15632,7 @@ game_menus = [
     "In recognition of your excellent service, you have been promoted.",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_world_map"),
+      (set_background_mesh, "mesh_pic_camp"),
       (call_script, "script_freelancer_unequip_troop", "$player_cur_troop"),
     ],
     [
@@ -18331,7 +18331,7 @@ game_menus = [
     "You serve {s6} as {s7}.^^Merit: {reg11}^Esteem of your comrades: {reg12}^Weekly pay of your office: {reg13} denars^^Merit is earned with duties, missions and battles. It opens offices and can be spent on rewards. When you are discharged, each point left pays 5 denars and comrades who esteem you may follow you.",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_world_map"),
+      (set_background_mesh, "mesh_pic_camp"),
       (str_store_troop_name, s6, "$enlisted_lord"),
       (quest_get_slot, ":office", "qst_blank_quest_26", 102),
       (try_begin),
@@ -18506,7 +18506,7 @@ game_menus = [
     "The sergeants are sharing out the work of the day. What do you do?",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_world_map"),
+      (set_background_mesh, "mesh_pic_camp"),
     ],
     [
       ("service_duty_drill",
@@ -18637,7 +18637,7 @@ game_menus = [
     "{s6} needs volunteers. A failed mission may leave you wounded. Your skills and the help of your comrades improve the odds.",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_world_map"),
+      (set_background_mesh, "mesh_pic_camp"),
       (str_store_troop_name, s6, "$enlisted_lord"),
       (call_script, "script_service_get_mission_chance", 1),
       (assign, reg14, reg0),
@@ -18752,7 +18752,7 @@ game_menus = [
     "The men wait for your orders.",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_world_map"),
+      (set_background_mesh, "mesh_pic_camp"),
     ],
     [
       ("service_office_train",
@@ -18861,7 +18861,7 @@ game_menus = [
     "You have {reg11} points of merit. What do you ask {s6} for? Rewards spend merit, but you keep your office.",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_world_map"),
+      (set_background_mesh, "mesh_pic_camp"),
       (str_store_troop_name, s6, "$enlisted_lord"),
       (quest_get_slot, reg11, "qst_blank_quest_26", 101),
     ],
@@ -18982,7 +18982,7 @@ game_menus = [
     "{s10}",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_world_map"),
+      (set_background_mesh, "mesh_pic_camp"),
       (try_begin),
         (eq, "$g_service_event", 1),
         (str_store_string, s10, "@Money is missing from the purse of the company, and the men accuse a comrade of yours. He swears he is innocent."),
@@ -19073,7 +19073,7 @@ game_menus = [
     "{s10}",
     "none",
     [
-      (set_background_mesh, "mesh_pic_soldier_world_map"),
+      (set_background_mesh, "mesh_pic_camp"),
       (try_begin),
         (eq, "$g_service_result", 1),
         (str_store_string, s10, "@You spend the day at the stakes with men who have seen many battles. Your arms ache, but you learn."),

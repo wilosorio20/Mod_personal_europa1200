@@ -400,7 +400,6 @@ simple_triggers = [
 
   (24,
   [
-    (display_message, "@called"),
     (call_script, "script_cf_e1200_border_incident"),
     (try_for_range, ":var0", "fac_player_supporters_faction", "fac_kingdoms_end"),
       (faction_slot_eq, ":var0", 21, 0),
